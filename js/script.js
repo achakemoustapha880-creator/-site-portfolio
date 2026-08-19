@@ -12,7 +12,7 @@ const SKILLS_DATA = [
   },
   {
     category: 'Concepts Frontend',
-    items: ['Responsive design', 'Flexbox / Grid', 'Manipulation du DOM', 'Accessibilité (bases)'],
+    items: ['Responsive design', 'Flexbox / Grid',  'Accessibilité (bases)'],
   },
   {
     category: 'Outils',
@@ -22,25 +22,25 @@ const SKILLS_DATA = [
 
 const PROJECTS_DATA = [
   {
-    title: 'Landing page responsive',
-    description: "Page vitrine construite en HTML/CSS pur, avec une mise en page qui s'adapte du mobile au grand écran (Flexbox et Grid).",
-    stack: ['HTML', 'CSS'],
-    demoUrl: '#',
-    repoUrl: '#',
+    title: 'site restaurant',
+    description: "Site vitrine responsive pour un restaurant béninois, avec carrousel de plats, menu façon ardoise et réservation simplifiée via WhatsApp (message pré-rempli)",
+    stack: ['HTML', 'CSS','JavaScript'],
+    demoUrl: 'https://niya-kitchen.netlify.app/',
+    repoUrl: 'https://github.com/achakemoustapha880-creator/site-Saveurs-Benin',
   },
   {
-    title: 'Liste de tâches interactive',
-    description: "Application de gestion de tâches en JavaScript vanilla : ajout, suppression, marquage 'terminé' et sauvegarde locale.",
-    stack: ['JavaScript', 'HTML', 'CSS'],
-    demoUrl: '#',
-    repoUrl: '#',
-  },
+    title: 'application de gestion de tache',
+    description: "Application de gestion de tâches en JavaScript natif , installable et utilisable hors-ligne. Dates d'échéance, priorités, tags, sous-tâches et glisser-déposer.",
+    stack: [ 'HTML', 'CSS','JavaScript'],
+    demoUrl: 'https://achakemoustapha880-creator.github.io/todo-list/',
+    repoUrl: 'https://github.com/achakemoustapha880-creator/todo-list',
+  },    
   {
-    title: 'Clone d\'interface météo',
-    description: "Reproduction d'une interface de météo à partir d'une maquette, avec récupération de données via une API publique.",
-    stack: ['JavaScript', 'CSS', 'API'],
-    demoUrl: '#',
-    repoUrl: '#',
+    title: 'Site portfolio personnel',  
+    description: "Portfolio personnel responsive avec sections Compétences et Projets rendues dynamiquement en JavaScript, formulaire de contact fonctionnel et navigation avec surlignage actif au scroll.",
+    stack: ['HTML', 'CSS', 'JS vanilla '],
+    demoUrl: 'https://achake-portfolio.vercel.app/',
+    repoUrl: 'https://github.com/achakemoustapha880-creator/-site-portfolio',
   },
 ];
 
@@ -184,7 +184,7 @@ function initScrollReveal() {
 /* =========================================================
    FORMULAIRE DE CONTACT (mailto)
    ========================================================= */
-const CONTACT_EMAIL = 'camille.rousseau@example.com'; // ⚠️ à remplacer par ta vraie adresse
+const CONTACT_EMAIL = 'achakemoustapha880@gmail.com'; // 
 
 function initContactForm() {
   const form = document.getElementById('contactForm');
