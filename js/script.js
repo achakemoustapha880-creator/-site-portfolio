@@ -25,13 +25,15 @@ const PROJECTS_DATA = [
     title: 'site restaurant',
     description: "Site vitrine responsive pour un restaurant béninois, avec carrousel de plats, menu façon ardoise et réservation simplifiée via WhatsApp (message pré-rempli)",
     stack: ['HTML', 'CSS','JavaScript'],
+    image: 'images/restaurant-site.png',
     demoUrl: 'https://niya-kitchen.netlify.app/',
     repoUrl: 'https://github.com/achakemoustapha880-creator/site-Saveurs-Benin',
   },
   {
-    title: 'application de gestion de tache',
+    title: 'Application de gestion de tache',
     description: "Application de gestion de tâches en JavaScript natif , installable et utilisable hors-ligne. Dates d'échéance, priorités, tags, sous-tâches et glisser-déposer.",
     stack: [ 'HTML', 'CSS','JavaScript'],
+    image: 'images/todo-app.png',
     demoUrl: 'https://achakemoustapha880-creator.github.io/todo-list/',
     repoUrl: 'https://github.com/achakemoustapha880-creator/todo-list',
   },    
@@ -39,6 +41,7 @@ const PROJECTS_DATA = [
     title: 'Site portfolio personnel',  
     description: "Portfolio personnel responsive avec sections Compétences et Projets rendues dynamiquement en JavaScript, formulaire de contact fonctionnel et navigation avec surlignage actif au scroll.",
     stack: ['HTML', 'CSS', 'JS vanilla '],
+    image: 'images/portfolio-site.png',
     demoUrl: 'https://achake-portfolio.vercel.app/',
     repoUrl: 'https://github.com/achakemoustapha880-creator/-site-portfolio',
   },
@@ -72,14 +75,24 @@ function renderProjects() {
 
   const html = PROJECTS_DATA.map((project) => `
     <article class="project-card">
-      <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
-      <p class="project-card__description">${escapeHtml(project.description)}</p>
-      <div class="project-card__tags">
-        ${project.stack.map((tech) => `<span class="project-card__tag">${escapeHtml(tech)}</span>`).join('')}
+      <div class="project-card__thumb">
+        <span class="project-card__thumb-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="8" cy="8.5" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        ${project.image ? `<img src="${escapeAttr(project.image)}" alt="Aperçu du projet ${escapeAttr(project.title)}" loading="lazy" onerror="this.remove()">` : ''}
       </div>
-      <div class="project-card__links">
-        ${project.demoUrl ? `<a href="${escapeAttr(project.demoUrl)}" target="_blank" rel="noopener noreferrer">Démo ↗</a>` : ''}
-        ${project.repoUrl ? `<a href="${escapeAttr(project.repoUrl)}" target="_blank" rel="noopener noreferrer">Code ↗</a>` : ''}
+      <div class="project-card__body">
+        <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
+        <p class="project-card__description">${escapeHtml(project.description)}</p>
+        <div class="project-card__tags">
+          ${project.stack.map((tech) => `<span class="project-card__tag">${escapeHtml(tech)}</span>`).join('')}
+        </div>
+        <div class="project-card__links">
+          ${project.demoUrl ? `<a href="${escapeAttr(project.demoUrl)}" target="_blank" rel="noopener noreferrer">Démo ↗</a>` : ''}
+          ${project.repoUrl ? `<a href="${escapeAttr(project.repoUrl)}" target="_blank" rel="noopener noreferrer">Code ↗</a>` : ''}
+        </div>
       </div>
     </article>
   `).join('');
@@ -184,7 +197,7 @@ function initScrollReveal() {
 /* =========================================================
    FORMULAIRE DE CONTACT (mailto)
    ========================================================= */
-const CONTACT_EMAIL = 'achakemoustapha880@gmail.com'; // 
+const CONTACT_EMAIL = 'achakemoustapha880@gmail.com';
 
 function initContactForm() {
   const form = document.getElementById('contactForm');
